@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Dietary Guidelines - Dietary RAG System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="card-title mb-0">
+                        <i class="bi bi-file-earmark"></i> Dietary Guidelines
+                    </h2>
+                    <a href="{% url 'guideline_create' %}" class="btn btn-primary">
+                        <i class="bi bi-file-earmark-plus"></i> Add Guideline
+                    </a>
+                </div>
+
+                {% if guidelines %}
+                <div class="row">
+                    {% for guideline in guidelines %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title">{{ guideline.title }}</h5>
+                                    <span class="badge bg-info">{{ guideline.category }}</span>
+                                </div>
+                                {% if guideline.pdf_file %}
+                                    <p class="card-text">
+                                        <i class="bi bi-file-pdf text-danger"></i> 
+                                        <strong>PDF:</strong> {{ guideline.pdf_file.name|slice:"20:" }}
+                                        {% if guideline.is_processed %}
+                                            <span class="badge bg-success ms-2">Processed</span>
+                                        {% else %}
+                                            <span class="badge bg-warning ms-2">Not Processed</span>
+                                        {% endif %}
+                                    </p>
+                                {% endif %}
+                                {% if guideline.content %}
+                                    <p class="card-text text-muted">{{ guideline.content|truncatewords:30 }}</p>
+                                {% endif %}
+                                <small class="text-muted">Added: {{ guideline.created_at|date:"M d, Y" }}</small>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="{% url 'guideline_detail' guideline.pk %}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> View
+                                </a>
+                                <a href="{% url 'guideline_delete' guideline.pk %}" class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                    <h4 class="text-muted mt-3">No guidelines yet</h4>
+                    <p class="text-muted">Add dietary guidelines to help the AI generate better recommendations</p>
+                    <a href="{% url 'guideline_create' %}" class="btn btn-primary mt-3">
+                        <i class="bi bi-file-earmark-plus"></i> Add First Guideline
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

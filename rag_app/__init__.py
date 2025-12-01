@@ -1,0 +1,2 @@
+# RAG App initialization
+

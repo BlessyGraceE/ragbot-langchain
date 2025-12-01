@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Dietary RAG System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="card-title mb-0">
+                        <i class="bi bi-person-fill"></i> {{ title }}
+                    </h2>
+                    <a href="{% url 'client_list' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </a>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">
+                            <strong>Client Name *</strong>
+                        </label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="text-danger mt-1">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.age.id_for_label }}" class="form-label">
+                            <strong>Age *</strong>
+                        </label>
+                        {{ form.age }}
+                        {% if form.age.errors %}
+                            <div class="text-danger mt-1">{{ form.age.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.health_conditions.id_for_label }}" class="form-label">
+                            <strong>Health Conditions</strong>
+                        </label>
+                        {{ form.health_conditions }}
+                        {% if form.health_conditions.errors %}
+                            <div class="text-danger mt-1">{{ form.health_conditions.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">e.g., Diabetes, Hypertension, Cholesterol, etc.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.allergies.id_for_label }}" class="form-label">
+                            <strong>Allergies</strong>
+                        </label>
+                        {{ form.allergies }}
+                        {% if form.allergies.errors %}
+                            <div class="text-danger mt-1">{{ form.allergies.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">e.g., Peanuts, Gluten, Shellfish, etc.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.fitness_goals.id_for_label }}" class="form-label">
+                            <strong>Fitness Goals</strong>
+                        </label>
+                        {{ form.fitness_goals }}
+                        {% if form.fitness_goals.errors %}
+                            <div class="text-danger mt-1">{{ form.fitness_goals.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">e.g., Weight loss, Muscle gain, Better energy, etc.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.current_diet.id_for_label }}" class="form-label">
+                            <strong>Current Eating Habits</strong>
+                        </label>
+                        {{ form.current_diet }}
+                        {% if form.current_diet.errors %}
+                            <div class="text-danger mt-1">{{ form.current_diet.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">Describe typical daily meals and eating patterns</small>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Save Client
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

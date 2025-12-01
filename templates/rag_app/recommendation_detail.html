@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Recommendation for {{ client.name }} - Dietary RAG System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="card-title mb-0">
+                        <i class="bi bi-clipboard-check"></i> Dietary Plan for {{ client.name }}
+                    </h2>
+                    <a href="{% url 'client_detail' client.pk %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to Client
+                    </a>
+                </div>
+                <small class="text-muted">
+                    Generated: {{ recommendation.created_at|date:"M d, Y H:i" }}
+                </small>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <!-- Main Recommendations -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="bi bi-star-fill"></i> Personalized Recommendations
+                        </h5>
+                        <div class="recommendation-content">
+                            {{ recommendation.recommendations|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Items -->
+                {% if recommendation.action_items %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            <i class="bi bi-list-check"></i> Actionable Items
+                        </h5>
+                        <div class="action-items-content">
+                            <pre class="bg-light p-3 rounded">{{ recommendation.action_items }}</pre>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <!-- Client Info Card -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-person-fill"></i> Client Profile
+                        </h5>
+                        <hr>
+                        <p class="mb-2">
+                            <strong>Name:</strong><br>
+                            {{ client.name }}
+                        </p>
+                        <p class="mb-2">
+                            <strong>Age:</strong><br>
+                            {{ client.age }} years
+                        </p>
+                        <p class="mb-2">
+                            <strong>Health Conditions:</strong><br>
+                            <small>{{ client.health_conditions|truncatewords:10 }}</small>
+                        </p>
+                        <p class="mb-0">
+                            <strong>Allergies:</strong><br>
+                            <small>{{ client.allergies|truncatewords:10 }}</small>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-gear"></i> Actions
+                        </h5>
+                        <a href="{% url 'client_detail' client.pk %}" class="btn btn-outline-primary w-100 mb-2">
+                            <i class="bi bi-person-fill"></i> View Client
+                        </a>
+                        <a href="{% url 'generate_recommendations' client.pk %}" class="btn btn-outline-info w-100 mb-2">
+                            <i class="bi bi-arrow-repeat"></i> Regenerate Plan
+                        </a>
+                        <a href="{% url 'client_list' %}" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-list"></i> All Clients
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-2">
+                            <i class="bi bi-info-circle"></i> About This Plan
+                        </h5>
+                        <p class="text-muted small">
+                            This personalized dietary recommendation was generated using AI analysis of the client's health conditions, allergies, fitness goals, and current eating habits.
+                        </p>
+                        <p class="text-muted small mb-0">
+                            The plan includes actionable steps to improve dietary habits and support their health goals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.recommendation-content {
+    line-height: 1.8;
+    color: #333;
+}
+</style>
+{% endblock %}
+

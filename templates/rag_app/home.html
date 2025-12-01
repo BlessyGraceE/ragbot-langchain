@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Dietary RAG System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <h1 class="display-4 mb-3">
+                    <i class="bi bi-heart-pulse"></i> Dietary Recommendation Engine
+                </h1>
+                <p class="lead text-muted">
+                    AI-powered personalized dietary recommendations powered by LangChain & Gemini
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <h3>{{ total_clients }}</h3>
+            <p>Active Clients</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <h3>{{ total_guidelines }}</h3>
+            <p>Dietary Guidelines</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card text-center">
+            <h3>{{ total_recommendations }}</h3>
+            <p>Generated Plans</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title mb-4">
+                    <i class="bi bi-people"></i> Get Started
+                </h3>
+                <div class="list-group">
+                    <a href="{% url 'client_create' %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100">
+                            <h6 class="mb-1"><i class="bi bi-person-plus"></i> Add New Client</h6>
+                        </div>
+                        <p class="mb-0 text-muted">Create a client profile with health info</p>
+                    </a>
+                    <a href="{% url 'guideline_create' %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100">
+                            <h6 class="mb-1"><i class="bi bi-file-earmark-plus"></i> Upload Guidelines</h6>
+                        </div>
+                        <p class="mb-0 text-muted">Add dietary guidelines for reference</p>
+                    </a>
+                    <a href="{% url 'client_list' %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100">
+                            <h6 class="mb-1"><i class="bi bi-list"></i> View All Clients</h6>
+                        </div>
+                        <p class="mb-0 text-muted">See all client profiles</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title mb-4">
+                    <i class="bi bi-clock-history"></i> Recent Recommendations
+                </h3>
+                {% if recent_recommendations %}
+                <div class="list-group list-group-flush">
+                    {% for rec in recent_recommendations %}
+                    <a href="{% url 'recommendation_detail' rec.pk %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">{{ rec.client.name }}</h6>
+                            <small class="text-muted">{{ rec.created_at|timesince }} ago</small>
+                        </div>
+                        <p class="mb-1 text-muted">{{ rec.recommendations|truncatewords:15 }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                    <p class="text-muted mt-2">No recommendations yet</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title mb-3">
+                    <i class="bi bi-info-circle"></i> How It Works
+                </h3>
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <h5><i class="bi bi-1-circle-fill" style="font-size: 1.5rem;"></i></h5>
+                        <strong>Create Client</strong>
+                        <p class="text-muted small">Enter client health info and eating habits</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h5><i class="bi bi-2-circle-fill" style="font-size: 1.5rem;"></i></h5>
+                        <strong>Upload Guidelines</strong>
+                        <p class="text-muted small">Add dietary guidelines for AI reference</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h5><i class="bi bi-3-circle-fill" style="font-size: 1.5rem;"></i></h5>
+                        <strong>Generate Plan</strong>
+                        <p class="text-muted small">AI generates personalized recommendations</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <h5><i class="bi bi-4-circle-fill" style="font-size: 1.5rem;"></i></h5>
+                        <strong>View Actions</strong>
+                        <p class="text-muted small">Get actionable dietary improvements</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
